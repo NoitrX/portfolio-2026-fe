@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { FaLinkedin } from "react-icons/fa";
 import { 
   FaDribbble, 
   FaBehance, 
@@ -23,7 +24,7 @@ export default function Footer() {
             </h4>
             <div className="flex items-center gap-4">
               <img 
-                src="https://placehold.co/100x100/333/fff?text=Profile" 
+                src="/assets/profileImg.jpeg" 
                 alt="Profile" 
                 className="w-14 h-14 rounded-full object-cover"
               />
@@ -60,31 +61,22 @@ export default function Footer() {
             <div className="mb-8 w-1/2 sm:w-full">
               <p className="text-gray-400 text-sm mb-4">Quick link</p>
               <ul className="flex flex-col gap-3 font-semibold text-sm">
-                <li><Link href="#about" className="hover:text-[#ccff00] transition-colors">About us</Link></li>
-                <li><Link href="#experience" className="hover:text-[#ccff00] transition-colors">Experience & Education</Link></li>
-                <li><Link href="#services" className="hover:text-[#ccff00] transition-colors">Our Services</Link></li>
-                <li><Link href="#work" className="hover:text-[#ccff00] transition-colors">Latest Work</Link></li>
-                <li><Link href="#reviews" className="hover:text-[#ccff00] transition-colors">Client Reviews</Link></li>
+                <li><Link href="/#about" className="hover:text-[#ccff00] transition-colors">About us</Link></li>
+                <li><Link href="/#resume" className="hover:text-[#ccff00] transition-colors">Experience & Education</Link></li>
+                <li><Link href="/#services" className="hover:text-[#ccff00] transition-colors">Our Services</Link></li>
+                <li><Link href="/#works" className="hover:text-[#ccff00] transition-colors">Latest Work</Link></li>
+
               </ul>
             </div>
 
             <div className="w-1/2 sm:w-full">
               <p className="text-gray-400 text-sm mb-4">Social</p>
               <div className="flex flex-wrap gap-3">
-                <a href="#" className="w-10 h-10 rounded-full bg-[#1a1a1a] hover:bg-[#ccff00] hover:text-black flex items-center justify-center transition-colors">
-                  <FaDribbble />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-[#1a1a1a] hover:bg-[#ccff00] hover:text-black flex items-center justify-center transition-colors">
-                  <FaBehance />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-[#1a1a1a] hover:bg-[#ccff00] hover:text-black flex items-center justify-center transition-colors">
+                <a href="https://www.instagram.com/nfhlz._/" className="w-10 h-10 rounded-full bg-[#1a1a1a] hover:bg-[#ccff00] hover:text-black flex items-center justify-center transition-colors">
                   <FaInstagram />
                 </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-[#1a1a1a] hover:bg-[#ccff00] hover:text-black flex items-center justify-center transition-colors">
-                  <FaFacebookF />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-[#1a1a1a] hover:bg-[#ccff00] hover:text-black flex items-center justify-center transition-colors">
-                  <FaXTwitter />
+                 <a href="https://www.linkedin.com/in/naufhal-zakwan/" className="w-10 h-10 rounded-full bg-[#1a1a1a] hover:bg-[#ccff00] hover:text-black flex items-center justify-center transition-colors">
+                  <FaLinkedin />
                 </a>
               </div>
             </div>

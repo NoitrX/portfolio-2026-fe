@@ -7,7 +7,7 @@ const HeroSection = () => {
       {" "}
       <div className="absolute top-0 left-1/2 h-full w-full max-w-md -translate-x-1/2 md:max-w-lg lg:max-w-xl">
         <img
-          src="https://placehold.co/560x720"
+          src="/assets/profileImg.jpeg"
           alt="Naufhal Zakwan"
           className="h-full w-full object-cover"
         />

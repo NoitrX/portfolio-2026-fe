@@ -39,33 +39,33 @@ const Navbar = ({ isOpen, handleToggle }: NavbarProps) => {
       >
         <div className="flex justify-center h-full items-center px-4">
           <div className="flex flex-col justify-center items-center gap-6 md:gap-8 text-center">
-            <li className="list-none">
+            <li className="list-none"  onClick={handleToggle}>
               <a
-                href=""
+                href="/#about"
                 className="text-4xl md:text-5xl font-semibold hover:text-[#ccff00] transition-colors"
               >
                 About Me
               </a>
             </li>
-            <li className="list-none">
-              <a
-                href=""
+            <li className="list-none"  onClick={handleToggle}>
+              <Link
+                href="/#services"
                 className="text-4xl md:text-5xl font-semibold hover:text-[#ccff00] transition-colors"
               >
                 My Services
-              </a>
+              </Link>
             </li>
-            <li className="list-none">
+            <li className="list-none"  onClick={handleToggle}>
               <a
-                href=""
+                href="/#resume"
                 className="text-4xl md:text-5xl font-semibold hover:text-[#ccff00] transition-colors"
               >
                 Resume
               </a>
             </li>
-            <li className="list-none">
+            <li className="list-none"  onClick={handleToggle}>
               <a
-                href=""
+                href="/#works"
                 className="text-4xl md:text-5xl font-semibold hover:text-[#ccff00] transition-colors"
               >
                 Works
@@ -93,7 +93,7 @@ const Navbar = ({ isOpen, handleToggle }: NavbarProps) => {
       </div>
 
       {/* Navbar */}
-      <div className={`fixed top-0 left-0 w-full transition-all duration-300 z-20 ${scrollY > 0 ? "bg-black" : "bg-transparent"} `}>
+      <div className={`fixed top-0 left-0 w-full transition-all duration-300 z-20 ${scrollY > 0 ? "bg-black/70" : "bg-transparent"} `}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 lg:px-8">
           <div className="flex items-center justify-between">
             <div className="text-white font-bold text-xl md:text-3xl leading-tight">

@@ -10,6 +10,7 @@ import ProjectItemSection from "@/components/ProjectItemsSection/ProjectItemSect
 import Footer from "@/components/Footer/Footer";
 import TimelineSection from "@/components/TimeLineSection/TimeLineSection";
 
+
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -50,11 +51,11 @@ export default function Home() {
       <div className="bg-black ">
         {/* About Me */}
         <div className="max-w-7xl text-white mx-auto px-4 sm:px-6 py-6 sm:py-8 lg:px-8 ">
-          <div className="flex lg:flex-row flex-col gap-12">
+          <div className="flex lg:flex-row flex-col gap-12" id="about">
             {/* Gambar */}
             <div className="w-full lg:w-1/2 flex">
               <img
-                src="https://placehold.co/560x720"
+                src="/assets/profileImg.jpeg"
                 alt="Naufhal Zakwan"
                 className="w-full object-cover"
               />
@@ -150,7 +151,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-12">
+          <div className="mt-12" id="resume">
             <div className="border w-fit flex items-center gap-2 border-white/30 font-semibold text-white px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-base">
               <span className="bg-[#ccff00] shadow shadow-[#ccff00] rounded-full w-2 h-2"></span>
               <span className="hidden sm:inline">Education & Experience</span>
@@ -159,7 +160,7 @@ export default function Home() {
             <TimelineSection />
           </div>
 
-          <div className="mt-12">
+          <div className="mt-12" id="services">
             <div className="border w-fit flex items-center gap-2 border-white/30 font-semibold text-white px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-base">
               <span className="bg-[#ccff00] shadow shadow-[#ccff00] rounded-full w-2 h-2"></span>
               <span className="hidden sm:inline">Our Services</span>
@@ -195,7 +196,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-12">
+          <div className="mt-12" id="works">
             <div className="border w-fit flex items-center gap-2 border-white/30 font-semibold text-white px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-base">
               <span className="bg-[#ccff00] shadow shadow-[#ccff00] rounded-full w-2 h-2"></span>
               <span className="hidden sm:inline">Our Works</span>

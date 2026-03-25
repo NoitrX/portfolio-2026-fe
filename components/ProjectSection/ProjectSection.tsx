@@ -41,7 +41,7 @@ export default function ProjectSection({
                 </div>
 
                 <Link
-                  href={href}
+                  href={'#works'}
                   className="mt-16 w-32 h-32 rounded-full border border-gray-800 flex flex-col items-center justify-center text-white cursor-pointer hover:border-[#ccff00] hover:bg-[#111] transition-all group duration-300"
                 >
                   <span className="text-sm font-semibold tracking-wider">
