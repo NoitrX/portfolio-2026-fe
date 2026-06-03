@@ -141,7 +141,8 @@ export default function Home() {
 
               <div className="flex items-center gap-3">
                 <a
-                  href=""
+                  href="/assets/CV MOHAMAD NAUFHAL ZAKWAN_ENGLISH 2026.pdf"
+                  download={`CV MOHAMAD NAUFHAL ZAKWAN_ENGLISH 2026.pdf`}
                   className="rounded-md gap-4 mt-8 flex w-fit items-center overflow-hidden  bg-[#ccff00] px-6 py-2.5 text-base font-semibold text-black transition-colors hover:bg-white md:px-8 md:py-3"
                 >
                   <FaDownload />

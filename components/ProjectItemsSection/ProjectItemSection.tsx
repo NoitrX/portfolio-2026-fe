@@ -50,7 +50,7 @@ export default function ProjectItemSection() {
     setData(result);
   };
 
-  console.log(data);
+  
   useEffect(() => {
     fetchData();
   }, []);
