@@ -55,7 +55,7 @@ export default function Home() {
             {/* Gambar */}
             <div className="w-full lg:w-1/2 flex">
               <img
-                src="/assets/profileImg.jpeg"
+                src="/assets/profile_linkedin.png"
                 alt="Naufhal Zakwan"
                 className="w-full object-cover"
               />
