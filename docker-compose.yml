@@ -1,0 +1,12 @@
+services:
+  fe:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+    image: portfoliofe-app
+    container_name: portfoliofe-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8082:3000"
+    mem_limit: 384m
