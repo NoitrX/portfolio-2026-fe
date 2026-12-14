@@ -21,10 +21,18 @@ interface CvData {
   status: boolean;
 }
 
+interface TechStackItem {
+  id: number;
+  name: string;
+  sort_order: number;
+  is_active: boolean;
+}
+
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
   const [cvData, setCvData] = useState<CvData | null>(null);
   const [cvLoading, setCvLoading] = useState(true);
+  const [techStacks, setTechStacks] = useState<TechStackItem[]>([]);
 
   const handleToggle = () => {
     setIsOpen(!isOpen);
@@ -57,7 +65,28 @@ export default function Home() {
       }
     };
 
+    const fetchTechStacks = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/api/tech-stacks`
+        );
+        if (!response.ok) {
+          setTechStacks([]);
+          return;
+        }
+        const result = await response.json();
+        if (Array.isArray(result)) {
+          setTechStacks(result);
+        } else {
+          setTechStacks([]);
+        }
+      } catch {
+        setTechStacks([]);
+      }
+    };
+
     fetchCv();
+    fetchTechStacks();
   }, []);
 
   const [isScrolled, setIsScrolled] = useState(false);
@@ -133,48 +162,16 @@ export default function Home() {
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  React
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  Node JS
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  PostgreeSQL
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  Typescript
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  PHP
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  Laravel
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  Flutter
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  Firebase
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  Next JS
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  Mysql
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  Livewire
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  Alpine JS
-                </span>
-                <span className="bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg">
-                  Linux
-                </span>
-                <span className="bg-slate-900 text-sm px-4 py-2 font-semibold text-center rounded-lg">
-                  Websocket (Laravel Echo & Reverb)
-                </span>
+                {techStacks.map((tech) => (
+                  <span
+                    key={tech.id}
+                    className={`bg-slate-900 px-4 py-2 font-semibold text-center rounded-lg ${
+                      tech.name.length > 20 ? "text-sm" : ""
+                    }`}
+                  >
+                    {tech.name}
+                  </span>
+                ))}
               </div>
 
               {!cvLoading && cvData && (
