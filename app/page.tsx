@@ -11,8 +11,20 @@ import Footer from "@/components/Footer/Footer";
 import TimelineSection from "@/components/TimeLineSection/TimeLineSection";
 
 
+interface CvData {
+  id: number;
+  title: string;
+  file_path: string;
+  file_url: string;
+  download_url: string;
+  file_name: string;
+  status: boolean;
+}
+
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
+  const [cvData, setCvData] = useState<CvData | null>(null);
+  const [cvLoading, setCvLoading] = useState(true);
 
   const handleToggle = () => {
     setIsOpen(!isOpen);
@@ -21,6 +33,32 @@ export default function Home() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    const fetchCv = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/api/cv`
+        );
+        if (!response.ok) {
+          setCvData(null);
+          return;
+        }
+        const result = await response.json();
+        if (result?.active && result?.data) {
+          setCvData(result.data);
+        } else {
+          setCvData(null);
+        }
+      } catch {
+        setCvData(null);
+      } finally {
+        setCvLoading(false);
+      }
+    };
+
+    fetchCv();
+  }, []);
 
   const [isScrolled, setIsScrolled] = useState(false);
   useEffect(() => {
@@ -139,16 +177,20 @@ export default function Home() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-3">
-                <a
-                  href="/assets/CV MOHAMAD NAUFHAL ZAKWAN_ENGLISH 2026.pdf"
-                  download={`CV MOHAMAD NAUFHAL ZAKWAN_ENGLISH 2026.pdf`}
-                  className="rounded-md gap-4 mt-8 flex w-fit items-center overflow-hidden  bg-[#ccff00] px-6 py-2.5 text-base font-semibold text-black transition-colors hover:bg-white md:px-8 md:py-3"
-                >
-                  <FaDownload />
-                  Download CV
-                </a>
-              </div>
+              {!cvLoading && cvData && (
+                <div className="flex items-center gap-3">
+                  <a
+                    href={`${process.env.NEXT_PUBLIC_API_URL}/api/cv/download`}
+                    download={cvData.file_name}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-md gap-4 mt-8 flex w-fit items-center overflow-hidden  bg-[#ccff00] px-6 py-2.5 text-base font-semibold text-black transition-colors hover:bg-white md:px-8 md:py-3"
+                  >
+                    <FaDownload />
+                    Download CV
+                  </a>
+                </div>
+              )}
             </div>
           </div>
 
