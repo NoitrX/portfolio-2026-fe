@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import { FaExternalLinkAlt, FaArrowUp, FaArrowLeft } from "react-icons/fa";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import Markdown from "react-markdown";
 
 interface Features {
@@ -86,10 +87,12 @@ export default function DetailProject() {
       </div>
       <div className="relative w-full h-[60vh] lg:h-[80vh] overflow-hidden">
         <div className="absolute inset-0">
-          <img
+          <Image
             src={`${process.env.NEXT_PUBLIC_API_URL}/storage/${data.thumbnail}`}
             alt={data.project_name}
-            className="w-full h-full object-cover opacity-60"
+            fill
+            unoptimized
+            className="object-cover opacity-60"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-[#0b0b0b]/60 to-transparent"></div>
         </div>
@@ -202,11 +205,13 @@ export default function DetailProject() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {data.project_photos.map((photo, idx) => (
               <div key={idx} className="group flex flex-col gap-3">
-                <div className="overflow-hidden rounded-xl bg-[#121212]">
-                  <img
+                <div className="relative overflow-hidden rounded-xl bg-[#121212] h-[300px] md:h-[400px]">
+                  <Image
                     src={`${process.env.NEXT_PUBLIC_API_URL}/storage/${photo.image}`}
-                    alt={photo.description}
-                    className="w-full h-[300px] md:h-[400px] object-cover transition-transform duration-700 group-hover:scale-105"
+                    alt={photo.description || data.project_name}
+                    fill
+                    unoptimized
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
                 {photo.description && (

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { FiArrowUpRight } from "react-icons/fi";
 
 interface ProjectSectionProps {
@@ -68,9 +69,11 @@ export default function ProjectSection({
 
           <div className="w-full lg:w-1/2 relative z-10 flex justify-end">
             <div className="bg-[#e5e5e5] rounded-[2rem] pt-6 pl-6 overflow-hidden w-full max-w-lg shadow-2xl relative">
-              <img
+              <Image
                 src={image}
                 alt="Project Preview"
+                width={800}
+                height={600}
                 className="w-full h-auto object-cover rounded-tl-xl rounded-bl-none border-t border-l border-gray-300 shadow-xl hover:scale-105 transition-transform duration-500"
               />
             </div>

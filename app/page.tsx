@@ -1,5 +1,6 @@
 "use client";
 import Navbar from "@/components/Navbar/Navbar";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import HeroSection from "@/components/HeroSection/HeroSection";
@@ -121,10 +122,12 @@ export default function Home() {
           <div className="flex lg:flex-row flex-col gap-12" id="about">
             {/* Gambar */}
             <div className="w-full lg:w-1/2 flex">
-              <img
+              <Image
                 src="/assets/profile_linkedin.png"
                 alt="Naufhal Zakwan"
-                className="w-full object-cover"
+                width={800}
+                height={800}
+                className="w-full h-auto object-cover"
               />
             </div>
             <div className="flex flex-col w-full">

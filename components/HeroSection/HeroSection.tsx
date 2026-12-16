@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import HireButton from "../HireButton/HireButton";
 
 const HeroSection = () => {
@@ -6,10 +7,12 @@ const HeroSection = () => {
     <div>
       {" "}
       <div className="absolute top-0 left-1/2 h-full w-full max-w-md -translate-x-1/2 md:max-w-lg lg:max-w-xl">
-        <img
+        <Image
           src="/assets/image_generate.png"
           alt="Naufhal Zakwan"
-          className="h-full w-full object-cover"
+          fill
+          priority
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-black/20"></div>
       </div>

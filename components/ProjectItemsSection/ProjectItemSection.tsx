@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 interface Project {
@@ -70,11 +71,13 @@ export default function ProjectItemSection() {
             key={index}
             className="flex flex-col group cursor-pointer"
           >
-            <div className="w-full overflow-hidden rounded-[2rem] bg-[#1a1a1a]">
-              <img
+            <div className="relative w-full overflow-hidden rounded-[2rem] bg-[#1a1a1a] aspect-[4/3]">
+              <Image
                 src={`${process.env.NEXT_PUBLIC_API_URL}/storage/${project.thumbnail}`}
                 alt={project.project_name}
-                className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500 ease-in-out aspect-[4/3]"
+                fill
+                unoptimized
+                className="object-cover group-hover:scale-105 transition-transform duration-500 ease-in-out"
               />
             </div>
 

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { FaLinkedin } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa6";
 
@@ -16,9 +17,11 @@ export default function Footer() {
               &quot;I can help you achieve an impressive website that boosts sales and provides measurable results.&quot;
             </h4>
             <div className="flex items-center gap-4">
-              <img 
-                src="/assets/profileImg.jpeg" 
-                alt="Profile" 
+              <Image
+                src="/assets/profileImg.jpeg"
+                alt="Profile"
+                width={56}
+                height={56}
                 className="w-14 h-14 rounded-full object-cover"
               />
               <div>
