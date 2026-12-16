@@ -12,7 +12,6 @@ interface ProjectSectionProps {
 
 export default function ProjectSection({
   title,
-  href,
   image,
   number,
   tags,

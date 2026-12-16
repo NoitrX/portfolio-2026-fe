@@ -1,14 +1,6 @@
 "use client";
 import Link from "next/link";
-import { env } from "process";
 import { useEffect, useState } from "react";
-
-interface ProjectItemProps {
-  title: string;
-  image: string;
-  href: string;
-  tags: string[];
-}
 
 interface Project {
   id: number | string;
@@ -42,17 +34,23 @@ interface Tech {
 
 export default function ProjectItemSection() {
   const [data, setData] = useState<Project[] | null>([]);
-  const fetchData = async () => {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/projects`,
-    );
-    const result = await response.json();
-    setData(result);
-  };
 
-  
   useEffect(() => {
+    let isMounted = true;
+    const fetchData = async () => {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/projects`,
+      );
+      const result = await response.json();
+      if (isMounted) {
+        setData(result);
+      }
+    };
+
     fetchData();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   if (!data) {

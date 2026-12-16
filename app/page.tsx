@@ -137,13 +137,13 @@ export default function Home() {
                 About <span className="text-[#ccff00]">Me</span>
               </h4>
               <div className="mt-4">
-                I'am Fullstack Developer Within 2 Years Experience, Passionate
+                I&apos;am Fullstack Developer Within 2 Years Experience, Passionate
                 about building scalable web applications that solve your
                 bussiness problems
               </div>
 
               <div className="text-gray-400 mt-4">
-                Based In Bogor, Indonesia. I've Spent over 2 years architecting
+                Based In Bogor, Indonesia. I&apos;ve Spent over 2 years architecting
                 robust systems from the database layer to user interface. My
                 approach on performance, accessibility and clean code that
                 scales with business growth.

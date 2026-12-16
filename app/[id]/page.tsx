@@ -48,21 +48,27 @@ export default function DetailProject() {
   const handleToggle = () => setIsOpen(!isOpen);
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
-  const fetchProjectData = async () => {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/projects/${id}`,
-    );
-    const result = await response.json();
-    setData(result);
-  };
-
   useEffect(() => {
+    let isMounted = true;
+    const fetchProjectData = async () => {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/projects/${id}`,
+      );
+      const result = await response.json();
+      if (isMounted) {
+        setData(result);
+      }
+    };
+
     fetchProjectData();
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 0);
     };
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      isMounted = false;
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, [id]);
 
   if (!data) {

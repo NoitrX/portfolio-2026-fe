@@ -40,12 +40,12 @@ const Navbar = ({ isOpen, handleToggle }: NavbarProps) => {
         <div className="flex justify-center h-full items-center px-4">
           <div className="flex flex-col justify-center items-center gap-6 md:gap-8 text-center">
             <li className="list-none"  onClick={handleToggle}>
-              <a
+              <Link
                 href="/#about"
                 className="text-4xl md:text-5xl font-semibold hover:text-[#ccff00] transition-colors"
               >
                 About Me
-              </a>
+              </Link>
             </li>
             <li className="list-none"  onClick={handleToggle}>
               <Link
@@ -56,20 +56,20 @@ const Navbar = ({ isOpen, handleToggle }: NavbarProps) => {
               </Link>
             </li>
             <li className="list-none"  onClick={handleToggle}>
-              <a
+              <Link
                 href="/#resume"
                 className="text-4xl md:text-5xl font-semibold hover:text-[#ccff00] transition-colors"
               >
                 Resume
-              </a>
+              </Link>
             </li>
             <li className="list-none"  onClick={handleToggle}>
-              <a
+              <Link
                 href="/#works"
                 className="text-4xl md:text-5xl font-semibold hover:text-[#ccff00] transition-colors"
               >
                 Works
-              </a>
+              </Link>
             </li>
           </div>
         </div>
@@ -83,7 +83,7 @@ const Navbar = ({ isOpen, handleToggle }: NavbarProps) => {
             </span>
           </div>
           <div className="flex items-center gap-6 md:gap-8 mt-4 md:mt-0">
-            {socialMedias.map((socialMedia, index) => (
+            {socialMedias.map((socialMedia) => (
               <Link key={socialMedia.link} href={socialMedia.link}>
                 <socialMedia.icon className="text-2xl md:text-3xl hover:text-[#ccff00] transition-colors" />
               </Link>

@@ -1,14 +1,7 @@
 "use client";
 import Link from "next/link";
 import { FaLinkedin } from "react-icons/fa";
-import { 
-  FaDribbble, 
-  FaBehance, 
-  FaInstagram, 
-  FaFacebookF, 
-  FaXTwitter, 
-  FaArrowUp 
-} from "react-icons/fa6";
+import { FaInstagram } from "react-icons/fa6";
 
 export default function Footer() {
   
@@ -20,7 +13,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-gray-800 pb-12">
           <div className="lg:col-span-5 lg:pr-12 lg:border-r border-gray-800 flex flex-col justify-center mb-10 lg:mb-0">
             <h4 className="text-xl md:text-2xl font-semibold leading-relaxed mb-8">
-              "I can help you achieve an impressive website that boosts sales and provides measurable results."
+              &quot;I can help you achieve an impressive website that boosts sales and provides measurable results.&quot;
             </h4>
             <div className="flex items-center gap-4">
               <img 
@@ -46,7 +39,7 @@ export default function Footer() {
               </a>
             </div>
             <div>
-              <p className="text-gray-400 text-sm mb-2">Let's talk!</p>
+              <p className="text-gray-400 text-sm mb-2">Let&apos;s talk!</p>
               <a 
                 href="#" 
                 className="text-2xl md:text-3xl font-bold hover:text-[#ccff00] transition-colors"

@@ -16,13 +16,13 @@ const HeroSection = () => {
       <div className="relative z-10 max-w-7xl mx-auto text-white px-4 sm:px-6 lg:px-8 pt-40 md:pt-72 pb-20 pointer-events-none">
         <div className="flex flex-col items-start w-full">
           <h1 className="text-5xl sm:text-7xl md:text-[96px] font-semibold leading-none tracking-tight">
-            I'm Naufhal
+            I&apos;m Naufhal
           </h1>
           <h1 className="text-5xl sm:text-7xl md:text-[96px] font-semibold mt-2 md:mt-4 leading-none tracking-tight">
             Zakwan
           </h1>
           <p className="text-start max-w-lg md:max-w-xl w-full text-base sm:text-lg text-gray-300 mt-6 md:mt-8 pointer-events-auto">
-            I've worked remotely with global teams, consulted with innovative
+            I&apos;ve worked remotely with global teams, consulted with innovative
             startups, and partnered with creative impactful digital solutions
             for diverse business and consumer needs.
           </p>
